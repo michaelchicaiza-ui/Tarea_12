@@ -1,0 +1,190 @@
+:root {
+    --bg: #0b1220;
+    --card: rgba(255, 255, 255, .08);
+    --text: rgba(255, 255, 255, .92);
+    --muted: rgba(255, 255, 255, .7);
+    --border: rgba(255, 255, 255, .14);
+    --accent: #60a5fa;
+    --fav: #fbbf24;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(1000px 600px at 20% 10%, rgba(96, 165, 250, .25), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(251, 191, 36, .18), transparent 55%),
+        var(--bg);
+    color: var(--text);
+    padding: 24px;
+}
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.title {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: .2px;
+}
+
+.subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.pill {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+@media (min-width: 760px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+.formRow {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, .25);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus {
+    border-color: rgba(96, 165, 250, .6);
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, .15);
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, .08);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    transition: transform .05s ease, background .15s ease, border-color .15s ease;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(255, 255, 255, .22);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, .18);
+}
+
+.techName {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.techName strong {
+    font-size: 15px;
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.favBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+}
+
+.star {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.fav {
+    border-color: rgba(251, 191, 36, .6);
+    background: rgba(251, 191, 36, .12);
+}
+
+.fav .star {
+    color: var(--fav);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px dashed rgba(255, 255, 255, .2);
+    color: var(--muted);
+    background: rgba(255, 255, 255, .04);
+}
